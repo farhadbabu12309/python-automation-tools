@@ -1,0 +1,30 @@
+name: Publish package to GitHub Packages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "farhadtools/**"
+      - "pyproject.toml"
+  workflow_dispatch:
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install build tools
+        run: python -m pip install --upgrade build twine
+      - name: Build package
+        run: python -m build
+      - name: Publish to GitHub Packages
+        env:
+          TWINE_USERNAME: __token__
+          TWINE_PASSWORD: ${{ secrets.GITHUB_TOKEN }}
+        run: python -m twine upload --repository-url https://pypi.pkg.github.com/farhadbabu12309 dist/*
