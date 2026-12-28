@@ -4,7 +4,7 @@ I build fast, mobile-friendly landing pages and WordPress websites for small bus
 
 🌐 **Portfolio:** https://farhadbabu12309.github.io/python-automation-tools/
 
-👤 **Hire me on Fiverr** — I'm available for freelance work on Fiverr (landing pages, WordPress, custom websites). Fiverr profile link coming soon — message me on GitHub meanwhile: https://github.com/farhadbabu12309
+👤 **Hire me on Fiverr** — I'm available for freelance work on Fiverr (landing pages, WordPress, custom websites): https://www.fiverr.com/sfbdcom2
 
 ## Services
 
