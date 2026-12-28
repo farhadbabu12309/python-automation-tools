@@ -6,6 +6,12 @@ A collection of small Python automation tools by [Farhad](https://github.com/far
 
 > Note: GitHub Pages must be enabled in the repo Settings (Pages → deploy from the main branch) before that link goes live.
 
+## Services
+
+- **Web Development** — I build modern, responsive websites.
+- **Landing Page Design** — I design landing pages that turn visitors into customers.
+- **WordPress Development** — I build and customize WordPress websites.
+
 ## Tools
 
 | File | Description |
