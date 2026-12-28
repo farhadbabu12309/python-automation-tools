@@ -3,154 +3,380 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Farhad — Python Automation Developer</title>
+<meta name="description" content="Farhad builds landing pages and WordPress websites that turn visitors into customers. See the work, how ordering works, and hire him on GitHub.">
+<title>Farhad — Web Developer | Landing Pages &amp; WordPress Websites That Sell</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: #1f2937; background: #f9fafb; line-height: 1.6; }
-  header { background: #111827; color: #ffffff; text-align: center; padding: 4rem 1.5rem 3rem; }
-  header h1 { font-size: 2.5rem; margin-bottom: 0.5rem; }
-  header p { font-size: 1.2rem; color: #9ca3af; }
-  main { max-width: 900px; margin: 0 auto; padding: 2.5rem 1.5rem; }
-  section { margin-bottom: 3rem; }
-  h2 { font-size: 1.6rem; margin-bottom: 1rem; color: #111827; border-bottom: 2px solid #e5e7eb; padding-bottom: 0.5rem; }
-  .tools-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1rem; }
-  .tool-card { background: #ffffff; border: 1px solid #e5e7eb; border-radius: 8px; padding: 1.25rem; }
-  .tool-card h3 { font-size: 1.05rem; margin-bottom: 0.4rem; color: #111827; }
+  html { scroll-behavior: smooth; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: #1f2937; background: #ffffff; line-height: 1.6; }
+  a { text-decoration: none; }
+  .wrap { max-width: 1060px; margin: 0 auto; padding: 0 1.5rem; }
+
+  /* --- Nav --- */
+  nav { position: sticky; top: 0; z-index: 10; background: rgba(255,255,255,.96); border-bottom: 1px solid #e5e7eb; }
+  nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; }
+  .logo { font-size: 1.25rem; font-weight: 800; color: #0f172a; }
+  .logo span { color: #ea580c; }
+  .nav-links { display: flex; gap: 1.5rem; align-items: center; }
+  .nav-links a { color: #4b5563; font-weight: 600; font-size: 0.95rem; }
+  .nav-links a:hover { color: #0f172a; }
+  .btn { display: inline-block; background: #ea580c; color: #fff; font-weight: 700; padding: 0.7rem 1.4rem; border-radius: 8px; font-size: 1rem; }
+  .btn:hover { background: #c2410c; }
+  .btn-small { padding: 0.5rem 1rem; font-size: 0.9rem; }
+  .btn-outline { background: transparent; color: #fff; border: 2px solid rgba(255,255,255,.6); }
+  .btn-outline:hover { background: rgba(255,255,255,.12); border-color: #fff; }
+  .btn-dark { background: #0f172a; }
+  .btn-dark:hover { background: #1e293b; }
+
+  /* --- Hero --- */
+  .hero { background: #0f172a; color: #fff; padding: 5rem 0 4.5rem; }
+  .hero .eyebrow { display: inline-block; background: rgba(234,88,12,.15); color: #fdba74; font-weight: 700; font-size: 0.85rem; letter-spacing: .04em; text-transform: uppercase; padding: 0.4rem 0.9rem; border-radius: 999px; margin-bottom: 1.25rem; }
+  .hero h1 { font-size: 2.9rem; line-height: 1.15; font-weight: 800; max-width: 720px; margin-bottom: 1rem; }
+  .hero h1 em { font-style: normal; color: #fdba74; }
+  .hero p.lead { font-size: 1.25rem; color: #cbd5e1; max-width: 640px; margin-bottom: 2rem; }
+  .hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 2.5rem; }
+  .proof { display: flex; gap: 2rem; flex-wrap: wrap; border-top: 1px solid rgba(255,255,255,.15); padding-top: 1.5rem; }
+  .proof div { font-size: 0.95rem; color: #cbd5e1; }
+  .proof strong { display: block; font-size: 1.4rem; color: #fff; }
+
+  /* --- Sections --- */
+  section { padding: 4rem 0; }
+  section.alt { background: #f8fafc; }
+  .section-head { max-width: 680px; margin-bottom: 2.5rem; }
+  .section-head .kicker { color: #ea580c; font-weight: 800; font-size: 0.85rem; letter-spacing: .06em; text-transform: uppercase; }
+  h2 { font-size: 2rem; line-height: 1.25; color: #0f172a; margin: 0.4rem 0 0.75rem; }
+  .section-head p { font-size: 1.1rem; color: #4b5563; }
+
+  /* --- Services --- */
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+  .service-card { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 1.75rem; display: flex; flex-direction: column; }
+  .service-card .icon { font-size: 1.8rem; margin-bottom: 0.75rem; }
+  .service-card h3 { font-size: 1.3rem; color: #0f172a; margin-bottom: 0.5rem; }
+  .service-card p { color: #4b5563; margin-bottom: 1rem; }
+  .service-card ul { list-style: none; margin-bottom: 1.5rem; }
+  .service-card li { padding: 0.3rem 0 0.3rem 1.6rem; position: relative; color: #374151; font-size: 0.97rem; }
+  .service-card li::before { content: "\2713"; position: absolute; left: 0; color: #16a34a; font-weight: 800; }
+  .service-card .tag { margin-top: auto; font-size: 0.85rem; font-weight: 700; color: #ea580c; text-transform: uppercase; letter-spacing: .04em; }
+
+  /* --- Work --- */
+  .tools-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 1rem; }
+  .tool-card { background: #fff; border: 1px solid #e5e7eb; border-radius: 10px; padding: 1.25rem; display: flex; flex-direction: column; transition: transform .15s ease, box-shadow .15s ease; }
+  .tool-card:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(15,23,42,.08); }
+  .tool-card h3 { font-size: 1rem; color: #0f172a; margin-bottom: 0.4rem; }
   .tool-card h3 code { font-size: 0.95rem; }
-  .tool-card p { font-size: 0.95rem; color: #4b5563; margin-bottom: 0.75rem; }
-  .tool-card a { color: #2563eb; text-decoration: none; font-weight: 600; font-size: 0.9rem; }
+  .tool-card p { font-size: 0.94rem; color: #4b5563; margin-bottom: 0.75rem; flex: 1; }
+  .tool-card a { color: #2563eb; font-weight: 700; font-size: 0.9rem; }
   .tool-card a:hover { text-decoration: underline; }
-  footer { background: #111827; color: #9ca3af; text-align: center; padding: 2rem 1.5rem; }
-  footer a { color: #ffffff; text-decoration: none; margin: 0 0.75rem; font-weight: 600; }
+  .work-note { background: #fff7ed; border: 1px solid #fed7aa; border-radius: 10px; padding: 1.25rem 1.5rem; margin-bottom: 2rem; color: #7c2d12; }
+  .work-note strong { color: #9a3412; }
+
+  /* --- Process --- */
+  .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem; counter-reset: step; }
+  .step { position: relative; padding-top: 3.2rem; }
+  .step::before { counter-increment: step; content: counter(step); position: absolute; top: 0; left: 0; width: 2.4rem; height: 2.4rem; border-radius: 50%; background: #ea580c; color: #fff; font-weight: 800; font-size: 1.1rem; display: flex; align-items: center; justify-content: center; }
+  .step h3 { font-size: 1.15rem; color: #0f172a; margin-bottom: 0.4rem; }
+  .step p { color: #4b5563; font-size: 0.97rem; }
+
+  /* --- Skills --- */
+  .skills { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+  .skill { background: #0f172a; color: #fff; font-weight: 600; font-size: 0.95rem; padding: 0.5rem 1rem; border-radius: 999px; }
+
+  /* --- FAQ --- */
+  .faq-item { border-bottom: 1px solid #e5e7eb; padding: 1.25rem 0; }
+  .faq-item h3 { font-size: 1.1rem; color: #0f172a; margin-bottom: 0.35rem; }
+  .faq-item p { color: #4b5563; max-width: 720px; }
+
+  /* --- Final CTA --- */
+  .cta { background: #0f172a; color: #fff; text-align: center; padding: 4.5rem 0; }
+  .cta h2 { color: #fff; font-size: 2.2rem; margin-bottom: 0.75rem; }
+  .cta p { color: #cbd5e1; font-size: 1.15rem; max-width: 560px; margin: 0 auto 2rem; }
+  .cta .btn { font-size: 1.1rem; padding: 0.9rem 2rem; }
+  .cta .eyebrow { display: inline-block; background: rgba(234,88,12,.15); color: #fdba74; font-weight: 700; font-size: 0.85rem; letter-spacing: .04em; text-transform: uppercase; padding: 0.4rem 0.9rem; border-radius: 999px; margin-bottom: 1rem; }
+  .cta-note { font-size: 0.9rem !important; color: #94a3b8 !important; margin: 1.25rem auto 0 !important; }
+
+  footer { background: #020617; color: #94a3b8; text-align: center; padding: 2rem 1.5rem; font-size: 0.95rem; }
+  footer a { color: #fff; font-weight: 600; margin: 0 0.75rem; }
   footer a:hover { text-decoration: underline; }
+
+  @media (max-width: 640px) {
+    .hero { padding: 3.5rem 0 3rem; }
+    .hero h1 { font-size: 2.1rem; }
+    .hero p.lead { font-size: 1.1rem; }
+    h2 { font-size: 1.6rem; }
+    section { padding: 3rem 0; }
+    .nav-links a:not(.btn) { display: none; }
+  }
 </style>
 </head>
 <body>
-<header>
-  <h1>Farhad</h1>
-  <p>Python Automation Developer</p>
+
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#">Farhad<span>.</span></a>
+    <div class="nav-links">
+      <a href="#services">Services</a>
+      <a href="#work">Work</a>
+      <a href="#process">Process</a>
+      <a href="#faq">FAQ</a>
+      <a class="btn btn-small" href="#hire">Hire Me</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="eyebrow">Web Developer &mdash; Landing Pages &amp; WordPress</span>
+    <h1>I build websites that turn <em>visitors into customers.</em></h1>
+    <p class="lead">I&rsquo;m Farhad. I build fast, mobile-friendly landing pages and WordPress websites for small businesses &mdash; designed to bring you more enquiries, more orders, and more sales.</p>
+    <div class="hero-cta">
+      <a class="btn" href="#work">See My Work</a>
+      <a class="btn btn-outline" href="https://github.com/farhadbabu12309">Hire Me on GitHub</a>
+    </div>
+    <div class="proof">
+      <div><strong>3</strong>Services &mdash; web, landing pages, WordPress</div>
+      <div><strong>18</strong>Open-source tools &mdash; every line public</div>
+      <div><strong>100%</strong>Real work &mdash; read the code before you hire me</div>
+    </div>
+  </div>
 </header>
+
 <main>
-  <section>
-    <h2>About</h2>
-    <p>I build small Python automation tools that make everyday computer tasks faster and easier — from web scraping and file tools to handy utilities you can run from the terminal or the browser.</p>
-  </section>
-  <section>
-    <h2>Services</h2>
-    <div class="tools-grid">
-      <div class="tool-card">
-        <h3>Web Development</h3>
-        <p>I build modern, responsive websites.</p>
+  <section id="services">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Services</span>
+        <h2>What you get when you hire me</h2>
+        <p>Three clear services. No jargon, no surprises &mdash; a website built around what your business needs.</p>
       </div>
-      <div class="tool-card">
-        <h3>Landing Page Design</h3>
-        <p>I design landing pages that turn visitors into customers.</p>
-      </div>
-      <div class="tool-card">
-        <h3>WordPress Development</h3>
-        <p>I build and customize WordPress websites.</p>
+      <div class="grid-3">
+        <div class="service-card">
+          <div class="icon">&#127919;</div>
+          <h3>Landing Page Design</h3>
+          <p>A page with one job: turn visitors into customers.</p>
+          <ul>
+            <li>Clear headline and call to action</li>
+            <li>Mobile-friendly layout that looks great on any phone</li>
+            <li>Contact form so buyers can reach you</li>
+          </ul>
+          <span class="tag">Best for getting orders</span>
+        </div>
+        <div class="service-card">
+          <div class="icon">&#128187;</div>
+          <h3>WordPress Development</h3>
+          <p>A website you can update yourself &mdash; no coding needed.</p>
+          <ul>
+            <li>Easy-to-edit pages and blog</li>
+            <li>Contact forms and essential plugins set up</li>
+            <li>Fast, mobile-friendly theme</li>
+          </ul>
+          <span class="tag">Best for business websites</span>
+        </div>
+        <div class="service-card">
+          <div class="icon">&#9881;</div>
+          <h3>Web Development</h3>
+          <p>A custom website built for your business, from scratch.</p>
+          <ul>
+            <li>Hand-coded HTML, CSS and JavaScript</li>
+            <li>Fast loading on phone and desktop</li>
+            <li>Built around what your business needs</li>
+          </ul>
+          <span class="tag">Best for a custom build</span>
+        </div>
       </div>
     </div>
   </section>
-  <section>
-    <h2>Tools</h2>
-    <div class="tools-grid">
-      <div class="tool-card">
-        <h3><code>scraper.py</code></h3>
-        <p>Scrapes quotes from a website and saves them to a CSV file.</p>
-        <a href="https://github.com/farhadbabu12309/python-automation-tools/blob/main/scraper.py">View on GitHub &rarr;</a>
+
+  <section id="work" class="alt">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Selected Work</span>
+        <h2>Real work you can check right now</h2>
+        <p>Before you hire anyone, you should see their code. Every tool below is a real program I built &mdash; free and open source, with the full source code in this repository.</p>
       </div>
-      <div class="tool-card">
-        <h3><code>file-organizer.py</code></h3>
-        <p>Sorts files in a folder into subfolders by type.</p>
-        <a href="https://github.com/farhadbabu12309/python-automation-tools/blob/main/file-organizer.py">View on GitHub &rarr;</a>
+      <div class="work-note">
+        <strong>Why this matters:</strong> a portfolio full of screenshots proves nothing. Here you can read every line of my code before you decide &mdash; that is the proof.
       </div>
-      <div class="tool-card">
-        <h3><code>image-compressor.py</code></h3>
-        <p>Reduces image file size while keeping quality.</p>
-        <a href="https://github.com/farhadbabu12309/python-automation-tools/blob/main/image-compressor.py">View on GitHub &rarr;</a>
+      <div class="tools-grid">
+        <div class="tool-card">
+          <h3><code>scraper.py</code></h3>
+          <p>Collects quotes from a website into a CSV file &mdash; ready data in seconds.</p>
+          <a href="https://github.com/farhadbabu12309/python-automation-tools/blob/main/scraper.py">View on GitHub &rarr;</a>
+        </div>
+        <div class="tool-card">
+          <h3><code>file-organizer.py</code></h3>
+          <p>Turns a messy folder into tidy subfolders by file type.</p>
+          <a href="https://github.com/farhadbabu12309/python-automation-tools/blob/main/file-organizer.py">View on GitHub &rarr;</a>
+        </div>
+        <div class="tool-card">
+          <h3><code>image-compressor.py</code></h3>
+          <p>Makes images smaller so pages load faster &mdash; without visible quality loss.</p>
+          <a href="https://github.com/farhadbabu12309/python-automation-tools/blob/main/image-compressor.py">View on GitHub &rarr;</a>
+        </div>
+        <div class="tool-card">
+          <h3><code>link-checker.py</code></h3>
+          <p>Finds broken links on your website before your visitors do.</p>
+          <a href="https://github.com/farhadbabu12309/python-automation-tools/blob/main/link-checker.py">View on GitHub &rarr;</a>
+        </div>
+        <div class="tool-card">
+          <h3><code>password-generator.py</code></h3>
+          <p>Creates a strong random password in one command.</p>
+          <a href="https://github.com/farhadbabu12309/python-automation-tools/blob/main/password-generator.py">View on GitHub &rarr;</a>
+        </div>
+        <div class="tool-card">
+          <h3><code>qr-generator.py</code></h3>
+          <p>Turns any link or text into a QR code image.</p>
+          <a href="https://github.com/farhadbabu12309/python-automation-tools/blob/main/qr-generator.py">View on GitHub &rarr;</a>
+        </div>
+        <div class="tool-card">
+          <h3><code>bulk-rename.py</code></h3>
+          <p>Renames hundreds of files at once with one pattern.</p>
+          <a href="https://github.com/farhadbabu12309/python-automation-tools/blob/main/bulk-rename.py">View on GitHub &rarr;</a>
+        </div>
+        <div class="tool-card">
+          <h3><code>portfolio-generator.py</code></h3>
+          <p>Drafts a one-page portfolio website from a few answers.</p>
+          <a href="https://github.com/farhadbabu12309/python-automation-tools/blob/main/portfolio-generator.py">View on GitHub &rarr;</a>
+        </div>
+        <div class="tool-card">
+          <h3><code>sitemap-generator.py</code></h3>
+          <p>Builds a sitemap.xml so search engines find every page.</p>
+          <a href="https://github.com/farhadbabu12309/python-automation-tools/blob/main/sitemap-generator.py">View on GitHub &rarr;</a>
+        </div>
+        <div class="tool-card">
+          <h3><code>js/password-generator.html</code></h3>
+          <p>Generates a strong password in the browser &mdash; nothing leaves your computer.</p>
+          <a href="https://github.com/farhadbabu12309/python-automation-tools/blob/main/js/password-generator.html">View on GitHub &rarr;</a>
+        </div>
+        <div class="tool-card">
+          <h3><code>js/countdown.html</code></h3>
+          <p>A countdown page for launches and events, ready in the browser.</p>
+          <a href="https://github.com/farhadbabu12309/python-automation-tools/blob/main/js/countdown.html">View on GitHub &rarr;</a>
+        </div>
+        <div class="tool-card">
+          <h3><code>password-strength.py</code></h3>
+          <p>Checks how strong your password really is.</p>
+          <a href="https://github.com/farhadbabu12309/python-automation-tools/blob/main/password-strength.py">View on GitHub &rarr;</a>
+        </div>
+        <div class="tool-card">
+          <h3><code>port-checker.py</code></h3>
+          <p>Lists the open ports on your own computer.</p>
+          <a href="https://github.com/farhadbabu12309/python-automation-tools/blob/main/port-checker.py">View on GitHub &rarr;</a>
+        </div>
+        <div class="tool-card">
+          <h3><code>hash-generator.py</code></h3>
+          <p>Creates MD5 and SHA256 hashes of text or files.</p>
+          <a href="https://github.com/farhadbabu12309/python-automation-tools/blob/main/hash-generator.py">View on GitHub &rarr;</a>
+        </div>
+        <div class="tool-card">
+          <h3><code>website-security-check.py</code></h3>
+          <p>Checks your own website&rsquo;s HTTPS, security headers and SSL expiry.</p>
+          <a href="https://github.com/farhadbabu12309/python-automation-tools/blob/main/website-security-check.py">View on GitHub &rarr;</a>
+        </div>
+        <div class="tool-card">
+          <h3><code>weather.py</code></h3>
+          <p>Shows the weather in any city, from the terminal.</p>
+          <a href="https://github.com/farhadbabu12309/python-automation-tools/blob/main/weather.py">View on GitHub &rarr;</a>
+        </div>
+        <div class="tool-card">
+          <h3><code>currency-converter.py</code></h3>
+          <p>Converts prices between currencies with live rates.</p>
+          <a href="https://github.com/farhadbabu12309/python-automation-tools/blob/main/currency-converter.py">View on GitHub &rarr;</a>
+        </div>
+        <div class="tool-card">
+          <h3><code>pdf-to-text.py</code></h3>
+          <p>Turns a PDF into editable text in seconds.</p>
+          <a href="https://github.com/farhadbabu12309/python-automation-tools/blob/main/pdf-to-text.py">View on GitHub &rarr;</a>
+        </div>
       </div>
-      <div class="tool-card">
-        <h3><code>link-checker.py</code></h3>
-        <p>Checks a list of website links and reports broken ones.</p>
-        <a href="https://github.com/farhadbabu12309/python-automation-tools/blob/main/link-checker.py">View on GitHub &rarr;</a>
+    </div>
+  </section>
+
+  <section id="process">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">How It Works</span>
+        <h2>Ordering is simple</h2>
+        <p>No long forms, no waiting around. Four steps from your idea to a live website.</p>
       </div>
-      <div class="tool-card">
-        <h3><code>password-generator.py</code></h3>
-        <p>Generates a strong random password.</p>
-        <a href="https://github.com/farhadbabu12309/python-automation-tools/blob/main/password-generator.py">View on GitHub &rarr;</a>
+      <div class="steps">
+        <div class="step">
+          <h3>Tell me your idea</h3>
+          <p>Message me on GitHub with what you need &mdash; a landing page, a WordPress site, or a custom build.</p>
+        </div>
+        <div class="step">
+          <h3>I send a plan</h3>
+          <p>You get a clear plan of what I will build and what is included, before any work starts.</p>
+        </div>
+        <div class="step">
+          <h3>I build it</h3>
+          <p>I build your website and keep you updated as it takes shape.</p>
+        </div>
+        <div class="step">
+          <h3>You review &amp; launch</h3>
+          <p>You check the result, ask for changes, and we launch when you are happy.</p>
+        </div>
       </div>
-      <div class="tool-card">
-        <h3><code>qr-generator.py</code></h3>
-        <p>Creates a QR code image from text or a link.</p>
-        <a href="https://github.com/farhadbabu12309/python-automation-tools/blob/main/qr-generator.py">View on GitHub &rarr;</a>
+    </div>
+  </section>
+
+  <section id="about" class="alt">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">About</span>
+        <h2>Hi, I&rsquo;m Farhad</h2>
+        <p>I&rsquo;m a web developer. I build landing pages and WordPress websites for small businesses &mdash; and I build Python automation tools that solve everyday computer problems. Everything I make is open source, so my work speaks for itself.</p>
       </div>
-      <div class="tool-card">
-        <h3><code>bulk-rename.py</code></h3>
-        <p>Renames many files at once with a numbering pattern.</p>
-        <a href="https://github.com/farhadbabu12309/python-automation-tools/blob/main/bulk-rename.py">View on GitHub &rarr;</a>
+      <div class="skills">
+        <span class="skill">WordPress</span>
+        <span class="skill">HTML</span>
+        <span class="skill">CSS</span>
+        <span class="skill">JavaScript</span>
+        <span class="skill">Python</span>
+        <span class="skill">Landing Pages</span>
       </div>
-      <div class="tool-card">
-        <h3><code>portfolio-generator.py</code></h3>
-        <p>Generates a one-page portfolio website draft.</p>
-        <a href="https://github.com/farhadbabu12309/python-automation-tools/blob/main/portfolio-generator.py">View on GitHub &rarr;</a>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">FAQ</span>
+        <h2>Questions buyers ask</h2>
       </div>
-      <div class="tool-card">
-        <h3><code>sitemap-generator.py</code></h3>
-        <p>Crawls a website and builds its sitemap.xml.</p>
-        <a href="https://github.com/farhadbabu12309/python-automation-tools/blob/main/sitemap-generator.py">View on GitHub &rarr;</a>
+      <div class="faq-item">
+        <h3>What do you need from me to start?</h3>
+        <p>Your business name, what the website should do, and any text or photos you already have. If you don&rsquo;t have those yet, tell me the idea and we will work it out together.</p>
       </div>
-      <div class="tool-card">
-        <h3><code>js/password-generator.html</code></h3>
-        <p>Generates a strong password right in the browser.</p>
-        <a href="https://github.com/farhadbabu12309/python-automation-tools/blob/main/js/password-generator.html">View on GitHub &rarr;</a>
+      <div class="faq-item">
+        <h3>Do you build WordPress websites?</h3>
+        <p>Yes &mdash; WordPress is one of my main services, along with landing pages and custom websites.</p>
       </div>
-      <div class="tool-card">
-        <h3><code>js/countdown.html</code></h3>
-        <p>A countdown timer page that runs in the browser.</p>
-        <a href="https://github.com/farhadbabu12309/python-automation-tools/blob/main/js/countdown.html">View on GitHub &rarr;</a>
+      <div class="faq-item">
+        <h3>Can I see your work before hiring you?</h3>
+        <p>Yes. This page shows 18 tools I built, and the full source code of every one is in the repository. Read it, run it, and then decide.</p>
       </div>
-      <div class="tool-card">
-        <h3><code>password-strength.py</code></h3>
-        <p>Checks how strong your own password is.</p>
-        <a href="https://github.com/farhadbabu12309/python-automation-tools/blob/main/password-strength.py">View on GitHub &rarr;</a>
+      <div class="faq-item">
+        <h3>Do you also build custom tools?</h3>
+        <p>Yes. The Python automation tools in this repository are examples &mdash; if you need a small tool built for your business, message me on GitHub.</p>
       </div>
-      <div class="tool-card">
-        <h3><code>port-checker.py</code></h3>
-        <p>Lists open ports on your own computer.</p>
-        <a href="https://github.com/farhadbabu12309/python-automation-tools/blob/main/port-checker.py">View on GitHub &rarr;</a>
-      </div>
-      <div class="tool-card">
-        <h3><code>hash-generator.py</code></h3>
-        <p>Creates MD5 and SHA256 hashes of text or files.</p>
-        <a href="https://github.com/farhadbabu12309/python-automation-tools/blob/main/hash-generator.py">View on GitHub &rarr;</a>
-      </div>
-      <div class="tool-card">
-        <h3><code>website-security-check.py</code></h3>
-        <p>Checks your own website's HTTPS, security headers and SSL expiry.</p>
-        <a href="https://github.com/farhadbabu12309/python-automation-tools/blob/main/website-security-check.py">View on GitHub &rarr;</a>
-      </div>
-      <div class="tool-card">
-        <h3><code>weather.py</code></h3>
-        <p>Shows the current weather for any city.</p>
-        <a href="https://github.com/farhadbabu12309/python-automation-tools/blob/main/weather.py">View on GitHub &rarr;</a>
-      </div>
-      <div class="tool-card">
-        <h3><code>currency-converter.py</code></h3>
-        <p>Converts money between currencies.</p>
-        <a href="https://github.com/farhadbabu12309/python-automation-tools/blob/main/currency-converter.py">View on GitHub &rarr;</a>
-      </div>
-      <div class="tool-card">
-        <h3><code>pdf-to-text.py</code></h3>
-        <p>Extracts text from a PDF into a text file.</p>
-        <a href="https://github.com/farhadbabu12309/python-automation-tools/blob/main/pdf-to-text.py">View on GitHub &rarr;</a>
-      </div>
+    </div>
+  </section>
+
+  <section class="cta" id="hire">
+    <div class="wrap">
+      <span class="eyebrow">Available for freelance work</span>
+      <h2>Hire Me on Fiverr</h2>
+      <p>I&rsquo;m available for hire on Fiverr &mdash; landing pages, WordPress websites, and custom builds. Tell me about your project and I&rsquo;ll get back to you with a plan. Your competitors already have a website &mdash; let&rsquo;s make yours better.</p>
+      <a class="btn" href="https://github.com/farhadbabu12309">Hire Me on Fiverr</a>
+      <p class="cta-note">Fiverr profile link coming soon &mdash; this button takes you to my GitHub meanwhile.</p>
     </div>
   </section>
 </main>
+
 <footer>
   <a href="https://github.com/farhadbabu12309/python-automation-tools">Repository</a>
   <a href="https://github.com/farhadbabu12309">GitHub Profile</a>
+  <p style="margin-top: 1rem;">Built with HTML &amp; CSS &mdash; hosted free on GitHub Pages.</p>
 </footer>
 </body>
 </html>
