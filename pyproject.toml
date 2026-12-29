@@ -8,6 +8,7 @@ version = "0.1.0"
 description = "Small Python utilities from Farhad's automation tools"
 authors = [{name = "Farhad"}]
 requires-python = ">=3.8"
+urls = { Repository = "https://github.com/farhadbabu12309/python-automation-tools" }
 
 [tool.setuptools]
 packages = ["farhadtools"]
